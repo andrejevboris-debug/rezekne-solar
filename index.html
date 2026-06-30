@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Солнечная радиация — Резекне</title>
+<style>
+  body { font-family: -apple-system, system-ui, sans-serif; background:#0b0d10; color:#eee; display:flex; justify-content:center; padding:60px 20px; }
+  .card { background:#15181c; border:1px solid #2a2e33; border-radius:16px; padding:32px 40px; max-width:380px; text-align:center; }
+  h1 { font-size:15px; color:#9aa0a6; font-weight:500; margin:0 0 4px; text-transform:uppercase; letter-spacing:0.04em; }
+  .val { font-size:56px; font-weight:700; margin:8px 0; }
+  .unit { font-size:18px; color:#9aa0a6; }
+  .row { display:flex; justify-content:space-between; margin-top:18px; font-size:14px; color:#9aa0a6; border-top:1px solid #2a2e33; padding-top:14px; }
+  .updated { font-size:12px; color:#666; margin-top:16px; }
+  .err { color:#e57373; font-size:14px; }
+  button { margin-top:16px; background:#2a2e33; color:#eee; border:none; padding:8px 16px; border-radius:8px; cursor:pointer; font-size:13px; }
+  button:hover { background:#3a3e44; }
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>Резекне · сейчас</h1>
+  <div class="val" id="val">—</div>
+  <div class="unit">Вт/м² (GHI)</div>
+  <div class="row"><span>Прямая</span><span id="direct">—</span></div>
+  <div class="row"><span>Рассеянная</span><span id="diffuse">—</span></div>
+  <div class="row"><span>Облачность</span><span id="cloud">—</span></div>
+  <div class="updated" id="updated"></div>
+  <button onclick="load()">Обновить</button>
+</div>
+<script>
+async function load() {
+  document.getElementById('val').textContent = '...';
+  try {
+    const r = await fetch('https://api.open-meteo.com/v1/forecast?latitude=56.51&longitude=27.33&current=shortwave_radiation,direct_radiation,diffuse_radiation,cloud_cover&timezone=auto');
+    const d = await r.json();
+    const c = d.current;
+    document.getElementById('val').textContent = Math.round(c.shortwave_radiation);
+    document.getElementById('direct').textContent = Math.round(c.direct_radiation) + ' Вт/м²';
+    document.getElementById('diffuse').textContent = Math.round(c.diffuse_radiation) + ' Вт/м²';
+    document.getElementById('cloud').textContent = c.cloud_cover + ' %';
+    document.getElementById('updated').textContent = 'Обновлено: ' + c.time.replace('T',' ');
+  } catch (e) {
+    document.getElementById('val').innerHTML = '<span class="err">Ошибка загрузки</span>';
+  }
+}
+load();
+setInterval(load, 5 * 60 * 1000);
+</script>
+</body>
+</html>
