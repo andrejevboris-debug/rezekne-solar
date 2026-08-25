@@ -1,0 +1,44 @@
+# Niche Radar source configuration.
+# Editable without touching code. Keywords are matched case-insensitively as
+# substrings against title+body; leave a keywords list empty to disable filtering
+# for that source (not recommended for GitHub — repo-wide issue volume is high).
+
+reddit:
+  subreddits:
+    - gis
+    - photogrammetry
+    - BIM
+  lookback_days: 60
+  limit_per_subreddit: 150
+  keywords:
+    - workaround
+    - "is there a tool"
+    - "is there a way"
+    - "any tool"
+    - "no way to"
+    - "manually"
+    - "manual process"
+    - "paid alternative"
+    - "we pay"
+    - "worth paying"
+    - "stuck"
+    - "pain point"
+    - convert
+    - export
+
+github:
+  repos:
+    - PDAL/PDAL
+    - CloudCompare/CloudCompare
+    - IfcOpenShell/IfcOpenShell
+  lookback_days: 180
+  limit_per_repo: 150
+  keywords:
+    - workaround
+    - "no way to"
+    - "is there a way"
+    - "would be nice"
+    - "feature request"
+    - manual
+    - convert
+    - "paid alternative"

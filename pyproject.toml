@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "niche-radar"
+version = "0.1.0"
+description = "Finds recurring technical workarounds and unmet software jobs in niche professional domains (starting with LiDAR/point clouds/geospatial) from Reddit and GitHub."
+requires-python = ">=3.11"
+dependencies = [
+    "praw>=7.7",
+    "requests>=2.31",
+    "anthropic>=0.40",
+    "PyYAML>=6.0",
+    "python-dotenv>=1.0",
+]
+
+[project.scripts]
+niche-radar = "niche_radar.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["niche_radar*"]
